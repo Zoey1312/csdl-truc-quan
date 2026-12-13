@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chương trình học Cơ sở dữ liệu — Trực quan & Đồng bộ (VNU-UET)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='7' rx='11' ry='4' fill='%2338BDF8'/%3E%3Cpath d='M5 7v6c0 2.2 4.9 4 11 4s11-1.8 11-4V7' stroke='%2338BDF8' stroke-width='2' fill='%230F1E3D'/%3E%3Cpath d='M5 13v6c0 2.2 4.9 4 11 4s11-1.8 11-4v-6' stroke='%23F59E0B' stroke-width='2' fill='%230F1E3D'/%3E%3Cpath d='M5 19v6c0 2.2 4.9 4 11 4s11-1.8 11-4v-6' stroke='%232DD4BF' stroke-width='2' fill='%230F1E3D'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <ellipse cx="16" cy="7" rx="11" ry="4" fill="#38BDF8"/>
+              <path d="M5 7v6c0 2.2 4.9 4 11 4s11-1.8 11-4V7" stroke="#38BDF8" stroke-width="2" fill="rgba(56,189,248,0.18)"/>
+              <path d="M5 13v6c0 2.2 4.9 4 11 4s11-1.8 11-4v-6" stroke="#F59E0B" stroke-width="2" fill="rgba(245,158,11,0.15)"/>
+              <path d="M5 19v6c0 2.2 4.9 4 11 4s11-1.8 11-4v-6" stroke="#2DD4BF" stroke-width="2" fill="rgba(45,212,191,0.15)"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">CSDL Trực Quan</div>
+            <div class="brand-sub">7 Bài giảng · 9 Bài Lab MySQL</div>
+          </div>
+        </div>
+        <button class="icon-btn mobile-close" id="closeSidebarBtn" aria-label="Đóng menu">✕</button>
+      </div>
+
+      <!-- Progress summary card -->
+      <div class="sidebar-progress">
+        <div class="progress-top">
+          <span class="progress-label">Tiến độ toàn khóa</span>
+          <span class="progress-pct" id="overallPct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="overallBar" style="width:0%"></div>
+        </div>
+        <div class="progress-meta">
+          <span id="completedSummary">0/8 chặng</span>
+          <span id="xpSummary">0 điểm Quiz</span>
+        </div>
+      </div>
+
+      <!-- Quick navigation -->
+      <div class="sidebar-quick">
+        <button class="quick-nav-btn active" data-view="dashboard" id="navDashboard">
+          <span class="q-ico">🗺️</span>
+          <span>Tổng quan & Lộ trình</span>
+        </button>
+        <button class="quick-nav-btn" data-view="cheatsheet" id="navCheatsheet">
+          <span class="q-ico">⚡</span>
+          <span>Sổ tay tra cứu nhanh</span>
+        </button>
+        <button class="quick-nav-btn" data-view="sourcemap" id="navSourcemap">
+          <span class="q-ico">📚</span>
+          <span>Bản đồ 16 file PDF</span>
+        </button>
+      </div>
+
+      <!-- 8 Modules grouped by 4 phases -->
+      <nav class="module-nav" id="moduleNav" aria-label="Danh sách chặng học"></nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-ghost-sm" id="resetProgressBtn" title="Xóa tiến độ đã lưu">↺ Đặt lại tiến độ</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu" id="openSidebarBtn" aria-label="Mở menu">☰</button>
+          <div class="breadcrumb" id="breadcrumb">Tổng quan khóa học</div>
+        </div>
+        <div class="topbar-right">
+          <div class="search-wrap">
+            <span class="search-ico">🔍</span>
+            <input type="text" id="globalSearch" placeholder="Tìm khái niệm, lệnh SQL, LAB..." autocomplete="off" />
+            <div class="search-results" id="searchResults"></div>
+          </div>
+          <button class="btn-pill" id="openExamBtn">🎯 Ôn tập tổng hợp</button>
+        </div>
+      </header>
+
+      <main class="content-scroll" id="mainContent"></main>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data-modules-1-4.js"></script>
+  <script src="data-modules-5-8.js"></script>
+  <script src="simulators.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
